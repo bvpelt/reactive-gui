@@ -1,5 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { Title } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-root',
@@ -8,5 +9,11 @@ import { RouterOutlet } from '@angular/router';
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('reactive-gui');
+//  protected readonly title = signal('Home - Customer Order Management');
+
+  constructor(titleService: Title) {
+    titleService.setTitle('Home - Customer Order Management');
+    // In your component or service
+    titleService.setTitle('Home - Customer Order Management');
+  }
 }

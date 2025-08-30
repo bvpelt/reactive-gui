@@ -1,0 +1,96 @@
+<div>
+    <!-- Hero Section -->
+    <div class="jumbotron bg-primary text-white p-5 rounded mb-4">
+    <div class="container text-center">
+        <h1 class="display-4">
+        <i class="fas fa-rocket"></i> 
+        Customer Order Management System
+        </h1>
+        <p class="lead">
+        Manage your customers and orders efficiently with our reactive Angular application.
+        </p>
+        <hr class="my-4 bg-white">
+        <p>Built with Angular, TypeScript, and modern web technologies for a responsive experience.</p>
+    </div>
+    </div>
+
+    <!-- Feature Cards -->
+    <div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card h-100 shadow-sm">
+        <div class="card-body text-center">
+            <div class="mb-3">
+            <i class="fas fa-users fa-3x text-primary"></i>
+            </div>
+            <h5 class="card-title">Customer Management</h5>
+            <p class="card-text">
+            Add, edit, view, and manage customer information with ease. 
+            Track customer details and their order history.
+            </p>
+            <button 
+            class="btn btn-primary" 
+            type="button"
+            (click)="navigateTo('/customers')">
+            <i class="fas fa-arrow-right"></i> Manage Customers
+            </button>
+        </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card h-100 shadow-sm">
+        <div class="card-body text-center">
+            <div class="mb-3">
+            <i class="fas fa-shopping-cart fa-3x text-success"></i>
+            </div>
+            <h5 class="card-title">Order Management</h5>
+            <p class="card-text">
+            Create, modify, and track customer orders. 
+            Monitor order status and manage inventory efficiently.
+            </p>
+            <button 
+            class="btn btn-success" 
+            type="button"
+            (click)="navigateTo('/orders')">
+            <i class="fas fa-arrow-right"></i> Manage Orders
+            </button>
+        </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card h-100 shadow-sm">
+        <div class="card-body text-center">
+            <div class="mb-3">
+            <i class="fas fa-chart-bar fa-3x text-info"></i>
+            </div>
+            <h5 class="card-title">REST API</h5>
+            <p class="card-text">
+            Access all functionality programmatically through our comprehensive REST API endpoints.
+            </p>
+            <button 
+            class="btn btn-info text-white" 
+            type="button"
+            (click)="navigateTo('/api/customers')">
+            <i class="fas fa-code"></i> View API
+            </button>
+        </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- Quick Start Guide -->
+    <div class="row mt-5">
+    <div class="col-12">
+        <div class="alert alert-info">
+        <h4><i class="fas fa-info-circle"></i> Quick Start</h4>
+        <ul class="mb-0">
+            <li>Navigate to <strong>Customers</strong> to add and manage customer information</li>
+            <li>Use <strong>Orders</strong> to create and track customer orders</li>
+            <li>Each customer can have multiple orders associated with them</li>
+            <li>Use the REST API endpoints for programmatic access</li>
+        </ul>
+        </div>
+    </div>
+    </div>
+</div>

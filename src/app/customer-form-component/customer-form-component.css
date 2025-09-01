@@ -1,0 +1,12 @@
+  .cursor-pointer {
+      cursor: pointer;
+    }
+    .form-label {
+      font-weight: 500;
+    }
+    .btn-group .btn {
+      margin-left: 0.25rem;
+    }
+    .btn-group .btn:first-child {
+      margin-left: 0;
+    }

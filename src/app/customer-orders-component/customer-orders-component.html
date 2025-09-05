@@ -73,7 +73,7 @@
                                         <a class="btn btn-sm btn-outline-primary" [routerLink]="['/orders/edit', order.id]" title="Edit Order">
                                             <i class="fas fa-edit"></i>
                                         </a>
-                                        <button class="btn btn-sm btn-outline-danger" (click)="deleteOrder(order.id, order.productName)" title="Delete Order">
+                                        <button class="btn btn-sm btn-outline-danger" (click)="deleteOrder(order.id.toString(), order.productName)" title="Delete Order">
                                             <i class="fas fa-trash"></i>
                                         </button>
                                     </div>

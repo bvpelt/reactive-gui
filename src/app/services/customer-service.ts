@@ -8,7 +8,7 @@ import { firstValueFrom } from 'rxjs';
 })
 export class CustomerService {
   private http = inject(HttpClient);
-  private readonly apiUrl = 'http://localhost:8080/api/customers'; // Adjust base URL as needed
+  private readonly apiUrl = 'http://localhost:8080/api/v1/customers'; // Adjust base URL as needed
 
   /**
    * Get all customers
@@ -28,11 +28,13 @@ export class CustomerService {
    * Get a single customer by ID
    */
   async getCustomer(id: string): Promise<Customer> {
+    console.log('Fetching customer with ID:', id);
     try {
       return await firstValueFrom(
         this.http.get<Customer>(`${this.apiUrl}/${id}`)
       );
     } catch (error) {
+      console.error('Error fetching customer:', error);
       this.handleError(`Failed to fetch customer with ID: ${id}`, error);
       throw error;
     }

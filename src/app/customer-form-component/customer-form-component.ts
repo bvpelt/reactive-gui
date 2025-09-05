@@ -42,6 +42,7 @@ export class CustomerFormComponent implements OnInit {
   ngOnInit(): void {
     // Check if this is edit mode
     const id = this.route.snapshot.paramMap.get('id');
+    console.log('CustomerFormComponent initialized with id:', id);
     if (id) {
       this.customerId.set(id);
       this.loadCustomer(id);
@@ -49,6 +50,7 @@ export class CustomerFormComponent implements OnInit {
   }
 
   private async loadCustomer(id: string): Promise<void> {
+    console.log('Loading customer with id:', id);
     try {
       this.isLoading.set(true);
       this.globalError.set(null);

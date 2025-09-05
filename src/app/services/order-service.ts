@@ -7,7 +7,7 @@ import { firstValueFrom } from 'rxjs';
 })
 export class OrderService {
    private http = inject(HttpClient);
-  private readonly apiUrl = 'http://localhost:8080/api/orders'; // Adjust base URL as needed
+  private readonly apiUrl = 'http://localhost:8080/api/v1/orders'; // Adjust base URL as needed
 
   /**
    * Get all orders
@@ -19,6 +19,17 @@ export class OrderService {
       );
     } catch (error) {
       this.handleError('Failed to fetch customers', error);
+      throw error;
+    }
+  }
+
+  async getOrdersByCustomerId(customerId: string): Promise<Order[]> {
+    try {
+      return await firstValueFrom(
+        this.http.get<Order[]>(`${this.apiUrl}/customers/${customerId}/orders`)
+      );
+    } catch (error) {
+      this.handleError(`Failed to fetch orders for customer ID: ${customerId}`, error);
       throw error;
     }
   }

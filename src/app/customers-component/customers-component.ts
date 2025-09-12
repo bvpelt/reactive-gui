@@ -9,7 +9,7 @@ import { CustomerService } from '../services/customer-service';
   templateUrl: './customers-component.html',
   styleUrl: './customers-component.css'
 })
-export default class CustomersComponent implements OnInit{
+export default class CustomersComponent implements OnInit {
   // Services
   private customerService = inject(CustomerService);
   private router = inject(Router);

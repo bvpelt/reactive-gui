@@ -1,6 +1,6 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { CustomerService } from '../services/customer-service';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { Customer } from '../model/customer';
 import { OrderService } from '../services/order-service';
 import { DecimalPipe } from '@angular/common';
@@ -8,7 +8,7 @@ import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-customer-orders-component',
-  imports: [ CommonModule, RouterLink, DecimalPipe],
+  imports: [ CommonModule, RouterModule, DecimalPipe],
   templateUrl: './customer-orders-component.html',
   styleUrl: './customer-orders-component.css'
 })
@@ -17,7 +17,7 @@ export class CustomerOrdersComponent implements OnInit {
   private customerService = inject(CustomerService);
   private orderService = inject(OrderService);
   private router = inject(Router);
-  private routerLink = inject(RouterLink);
+//  private routerLink = inject(RouterLink);
   private route = inject(ActivatedRoute);
 
   // State signals

@@ -1,235 +1,196 @@
 <div class="container mt-4">
-      <!-- Header -->
-      <div class="d-flex justify-content-between align-items-center mb-4">
-        <div>
-          <nav aria-label="breadcrumb">
-            <ol class="breadcrumb">
-              <li class="breadcrumb-item">
-                <a (click)="navigateToCustomers()" class="text-decoration-none cursor-pointer">
-                  <i class="fas fa-users"></i> Customers
-                </a>
-              </li>
-              <li class="breadcrumb-item active" aria-current="page">
-                {{ isEditMode() ? 'Edit Customer' : 'Add Customer' }}
-              </li>
-            </ol>
-          </nav>
-          <h2>
-            <i [class]="isEditMode() ? 'fas fa-edit text-primary' : 'fas fa-plus text-success'"></i>
-            {{ isEditMode() ? 'Edit Customer' : 'Add New Customer' }}
-          </h2>
+  <!-- Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item">
+            <a (click)="navigateToCustomers()" class="text-decoration-none cursor-pointer">
+              <i class="fas fa-users"></i> Customers
+            </a>
+          </li>
+          <li class="breadcrumb-item active" aria-current="page">
+            {{ isEditMode() ? 'Edit Customer' : 'Add Customer' }}
+          </li>
+        </ol>
+      </nav>
+      <h2>
+        <i [class]="isEditMode() ? 'fas fa-edit text-primary' : 'fas fa-plus text-success'"></i>
+        {{ isEditMode() ? 'Edit Customer' : 'Add New Customer' }}
+      </h2>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  @if (isLoading()) {
+  <div class="d-flex justify-content-center p-4">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+  } @else {
+  <!-- Form Card -->
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card shadow-sm">
+        <div class="card-header bg-light">
+          <h5 class="card-title mb-0">
+            <i class="fas fa-user-circle text-primary me-2"></i>
+            Customer Information
+          </h5>
+        </div>
+        <div class="card-body">
+          <!-- Global Error Alert -->
+          @if (globalError()) {
+          <div class="alert alert-danger" role="alert">
+            <i class="fas fa-exclamation-triangle me-2"></i>
+            <strong>Error:</strong> {{ globalError() }}
+          </div>
+          }
+
+          <!-- Success Alert -->
+          @if (successMessage()) {
+          <div class="alert alert-success" role="alert">
+            <i class="fas fa-check-circle me-2"></i>
+            {{ successMessage() }}
+          </div>
+          }
+
+          <!-- Customer Form -->
+          <form [formGroup]="customerForm" (ngSubmit)="onSubmit()" novalidate>
+            <div>
+              <!-- Name Field -->
+              <div class="mb-3">
+                <label for="name" class="form-label">
+                  <i class="fas fa-user text-muted me-1"></i>
+                  Full Name <span class="text-danger">*</span>
+                </label>
+                <input type="text" id="name" class="form-control" [class.is-invalid]="isFieldInvalid('name')"
+                  [class.is-valid]="isFieldValid('name')" formControlName="name"
+                  placeholder="Enter customer's full name" maxlength="100">
+                @if (isFieldInvalid('name')) {
+                <div class="invalid-feedback">
+                  @for (error of getFieldErrors('name'); track error) {
+                  <div>{{ error }}</div>
+                  }
+                </div>
+                }
+              </div>
+
+              <!-- Email Field -->
+              <div class="mb-3">
+                <label for="email" class="form-label">
+                  <i class="fas fa-envelope text-muted me-1"></i>
+                  Email Address <span class="text-danger">*</span>
+                </label>
+                <input type="email" id="email" class="form-control" [class.is-invalid]="isFieldInvalid('email')"
+                  [class.is-valid]="isFieldValid('email')" formControlName="email" placeholder="customer@example.com"
+                  maxlength="150">
+                @if (isFieldInvalid('email')) {
+                <div class="invalid-feedback">
+                  @for (error of getFieldErrors('email'); track error) {
+                  <div>{{ error }}</div>
+                  }
+                </div>
+                }
+              </div>
+            </div>
+
+            <div>
+              <!-- Phone Field -->
+              <div class="mb-3">
+                <label for="phone" class="form-label">
+                  <i class="fas fa-phone text-muted me-1"></i>
+                  Phone Number <span class="text-danger">*</span>
+                </label>
+                <input type="tel" id="phone" class="form-control" [class.is-invalid]="isFieldInvalid('phone')"
+                  [class.is-valid]="isFieldValid('phone')" formControlName="phone" placeholder="+1-555-123-4567"
+                  maxlength="20">
+                @if (isFieldInvalid('phone')) {
+                <div class="invalid-feedback">
+                  @for (error of getFieldErrors('phone'); track error) {
+                  <div>{{ error }}</div>
+                  }
+                </div>
+                }
+              </div>
+
+              <!-- Address Field -->
+              <div class="mb-3">
+                <label for="address" class="form-label">
+                  <i class="fas fa-map-marker-alt text-muted me-1"></i>
+                  Address <span class="text-danger">*</span>
+                </label>
+                <input type="text" id="address" class="form-control" [class.is-invalid]="isFieldInvalid('address')"
+                  [class.is-valid]="isFieldValid('address')" formControlName="address"
+                  placeholder="123 Main St, City, State" maxlength="200">
+                @if (isFieldInvalid('address')) {
+                <div class="invalid-feedback">
+                  @for (error of getFieldErrors('address'); track error) {
+                  <div>{{ error }}</div>
+                  }
+                </div>
+                }
+              </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top">
+              <div class="text-muted small">
+                <i class="fas fa-info-circle me-1"></i>
+                Fields marked with <span class="text-danger">*</span> are required
+              </div>
+              <div class="btn-group">
+                <button type="button" class="btn btn-outline-secondary" (click)="onCancel()"
+                  [disabled]="isSubmitting()">
+                  <i class="fas fa-times me-1"></i>
+                  Cancel
+                </button>
+                <button type="submit" class="btn" [class]="isEditMode() ? 'btn-primary' : 'btn-success'"
+                  [disabled]="customerForm.invalid || isSubmitting()">
+                  @if (isSubmitting()) {
+                  <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+                  } @else {
+                  <i [class]="isEditMode() ? 'fas fa-save me-1' : 'fas fa-plus me-1'"></i>
+                  }
+                  {{ isSubmitting() ? 'Saving...' : (isEditMode() ? 'Update Customer' : 'Create Customer') }}
+                </button>
+              </div>
+            </div>
+          </form>
         </div>
       </div>
-
-      <!-- Loading State -->
-      @if (isLoading()) {
-        <div class="d-flex justify-content-center p-4">
-          <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-          </div>
-        </div>
-      } @else {
-        <!-- Form Card -->
-        <div class="row justify-content-center">
-          <div class="col-lg-8">
-            <div class="card shadow-sm">
-              <div class="card-header bg-light">
-                <h5 class="card-title mb-0">
-                  <i class="fas fa-user-circle text-primary me-2"></i>
-                  Customer Information
-                </h5>
-              </div>
-              <div class="card-body">
-                <!-- Global Error Alert -->
-                @if (globalError()) {
-                  <div class="alert alert-danger" role="alert">
-                    <i class="fas fa-exclamation-triangle me-2"></i>
-                    <strong>Error:</strong> {{ globalError() }}
-                  </div>
-                }
-
-                <!-- Success Alert -->
-                @if (successMessage()) {
-                  <div class="alert alert-success" role="alert">
-                    <i class="fas fa-check-circle me-2"></i>
-                    {{ successMessage() }}
-                  </div>
-                }
-
-                <!-- Customer Form -->
-                <form [formGroup]="customerForm" (ngSubmit)="onSubmit()" novalidate>
-                  <div class="row">
-                    <!-- Name Field -->
-                    <div class="col-md-6 mb-3">
-                      <label for="name" class="form-label">
-                        <i class="fas fa-user text-muted me-1"></i>
-                        Full Name <span class="text-danger">*</span>
-                      </label>
-                      <input
-                        type="text"
-                        id="name"
-                        class="form-control"
-                        [class.is-invalid]="isFieldInvalid('name')"
-                        [class.is-valid]="isFieldValid('name')"
-                        formControlName="name"
-                        placeholder="Enter customer's full name"
-                        maxlength="100">
-                      @if (isFieldInvalid('name')) {
-                        <div class="invalid-feedback">
-                          @for (error of getFieldErrors('name'); track error) {
-                            <div>{{ error }}</div>
-                          }
-                        </div>
-                      }
-                    </div>
-
-                    <!-- Email Field -->
-                    <div class="col-md-6 mb-3">
-                      <label for="email" class="form-label">
-                        <i class="fas fa-envelope text-muted me-1"></i>
-                        Email Address <span class="text-danger">*</span>
-                      </label>
-                      <input
-                        type="email"
-                        id="email"
-                        class="form-control"
-                        [class.is-invalid]="isFieldInvalid('email')"
-                        [class.is-valid]="isFieldValid('email')"
-                        formControlName="email"
-                        placeholder="customer@example.com"
-                        maxlength="150">
-                      @if (isFieldInvalid('email')) {
-                        <div class="invalid-feedback">
-                          @for (error of getFieldErrors('email'); track error) {
-                            <div>{{ error }}</div>
-                          }
-                        </div>
-                      }
-                    </div>
-                  </div>
-
-                  <div class="row">
-                    <!-- Phone Field -->
-                    <div class="col-md-6 mb-3">
-                      <label for="phone" class="form-label">
-                        <i class="fas fa-phone text-muted me-1"></i>
-                        Phone Number <span class="text-danger">*</span>
-                      </label>
-                      <input
-                        type="tel"
-                        id="phone"
-                        class="form-control"
-                        [class.is-invalid]="isFieldInvalid('phone')"
-                        [class.is-valid]="isFieldValid('phone')"
-                        formControlName="phone"
-                        placeholder="+1-555-123-4567"
-                        maxlength="20">
-                      @if (isFieldInvalid('phone')) {
-                        <div class="invalid-feedback">
-                          @for (error of getFieldErrors('phone'); track error) {
-                            <div>{{ error }}</div>
-                          }
-                        </div>
-                      }
-                    </div>
-
-                    <!-- Address Field -->
-                    <div class="col-md-6 mb-3">
-                      <label for="address" class="form-label">
-                        <i class="fas fa-map-marker-alt text-muted me-1"></i>
-                        Address <span class="text-danger">*</span>
-                      </label>
-                      <input
-                        type="text"
-                        id="address"
-                        class="form-control"
-                        [class.is-invalid]="isFieldInvalid('address')"
-                        [class.is-valid]="isFieldValid('address')"
-                        formControlName="address"
-                        placeholder="123 Main St, City, State"
-                        maxlength="200">
-                      @if (isFieldInvalid('address')) {
-                        <div class="invalid-feedback">
-                          @for (error of getFieldErrors('address'); track error) {
-                            <div>{{ error }}</div>
-                          }
-                        </div>
-                      }
-                    </div>
-                  </div>
-
-                  <!-- Form Actions -->
-                  <div class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top">
-                    <div class="text-muted small">
-                      <i class="fas fa-info-circle me-1"></i>
-                      Fields marked with <span class="text-danger">*</span> are required
-                    </div>
-                    <div class="btn-group">
-                      <button
-                        type="button"
-                        class="btn btn-outline-secondary"
-                        (click)="onCancel()"
-                        [disabled]="isSubmitting()">
-                        <i class="fas fa-times me-1"></i>
-                        Cancel
-                      </button>
-                      <button
-                        type="submit"
-                        class="btn"
-                        [class]="isEditMode() ? 'btn-primary' : 'btn-success'"
-                        [disabled]="customerForm.invalid || isSubmitting()">
-                        @if (isSubmitting()) {
-                          <span class="spinner-border spinner-border-sm me-2" role="status"></span>
-                        } @else {
-                          <i [class]="isEditMode() ? 'fas fa-save me-1' : 'fas fa-plus me-1'"></i>
-                        }
-                        {{ isSubmitting() ? 'Saving...' : (isEditMode() ? 'Update Customer' : 'Create Customer') }}
-                      </button>
-                    </div>
-                  </div>
-                </form>
-              </div>
-            </div>
-          </div>
-        </div>
-      }
-
-      <!-- Additional Actions for Edit Mode -->
-      @if (isEditMode() && !isLoading()) {
-        <div class="row justify-content-center mt-3">
-          <div class="col-lg-8">
-            <div class="card border-info">
-              <div class="card-body">
-                <h6 class="card-title text-info">
-                  <i class="fas fa-tools me-2"></i>
-                  Additional Actions
-                </h6>
-                <div class="btn-group">
-                  <button
-                    type="button"
-                    class="btn btn-outline-info btn-sm"
-                    (click)="viewCustomerOrders()">
-                    <i class="fas fa-shopping-cart me-1"></i>
-                    View Orders
-                  </button>
-                  <button
-                    type="button"
-                    class="btn btn-outline-success btn-sm"
-                    (click)="addOrderForCustomer()">
-                    <i class="fas fa-plus me-1"></i>
-                    Add Order
-                  </button>
-                  <button
-                    type="button"
-                    class="btn btn-outline-danger btn-sm"
-                    (click)="deleteCustomer()">
-                    <i class="fas fa-trash me-1"></i>
-                    Delete Customer
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      }
     </div>
+  </div>
+  }
+
+  <!-- Additional Actions for Edit Mode -->
+  @if (isEditMode() && !isLoading()) {
+  <div class="row justify-content-center mt-3">
+    <div class="col-lg-8">
+      <div class="card border-info">
+        <div class="card-body">
+          <h6 class="card-title text-info">
+            <i class="fas fa-tools me-2"></i>
+            Additional Actions
+          </h6>
+          <div class="btn-group">
+            <button type="button" class="btn btn-outline-info btn-sm" (click)="viewCustomerOrders()">
+              <i class="fas fa-shopping-cart me-1"></i>
+              View Orders
+            </button>
+            <button type="button" class="btn btn-outline-success btn-sm" (click)="addOrderForCustomer()">
+              <i class="fas fa-plus me-1"></i>
+              Add Order
+            </button>
+            <button type="button" class="btn btn-outline-danger btn-sm" (click)="deleteCustomer()">
+              <i class="fas fa-trash me-1"></i>
+              Delete Customer
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  }
+</div>
